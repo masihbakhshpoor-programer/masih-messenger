@@ -1,0 +1,56 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- v0.2: runtime notification permission (Android 13+) for the
+         local message notifications; foreground-service permissions
+         for keeping the WebSocket alive while backgrounded. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- v0.3 media: camera for «گرفتن عکس», media read for the
+         gallery picker (Android 13+), legacy storage read as a
+         fallback on Android 12 and below. image_picker /
+         file_picker request these at runtime; nothing else here
+         needs a new activity or provider. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- v0.5 APK files: installing a downloaded APK from this app
+         needs REQUEST_INSTALL_PACKAGES; without it Android refuses
+         the install. The app checks
+         PackageManager.canRequestPackageInstalls() before opening
+         an .apk and, when not allowed, opens the per-app
+         «نصب برنامه‌های ناشناس» Settings page. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <application
+        android:label="Masih Messenger"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <!-- v0.2: foreground service (local notifications only, no
+             FCM) — keeps the WebSocket alive while backgrounded. -->
+        <service
+            android:name=".ForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>

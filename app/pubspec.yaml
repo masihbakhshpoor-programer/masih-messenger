@@ -1,0 +1,36 @@
+name: masih_messenger
+description: "Masih Messenger — a private Telegram-like messenger. Flutter client for Android, iOS and Web."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.4.0
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.2.0
+  web_socket_channel: ^3.0.0
+  shared_preferences: ^2.2.0
+  # Local notifications only — NO Firebase/FCM (no Firebase project
+  # exists). See lib/services/notification_service.dart + BUILD.md.
+  flutter_local_notifications: ^18.0.0
+  # v0.3 media: picking + playback + file open. Versions pinned to
+  # what resolves on Flutter 3.24.5 / Dart ^3.4.0 (verified with
+  # `flutter pub get` on the VPS).
+  image_picker: ^1.1.2
+  file_picker: ^8.1.2
+  video_player: ^2.9.2
+  path_provider: ^2.1.2
+  open_filex: ^4.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
